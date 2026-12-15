@@ -92,6 +92,12 @@ jobs:
           severity: HIGH,CRITICAL
           exit-code: "1"
           ignore-unfixed: true
+          output: trivy.txt
+      - name: Show vulnerabilities
+        if: failure()
+        run: |
+          cat trivy.txt
+          echo "::error::$(grep -E 'CVE|GHSA|Total|Target' trivy.txt | tr -s ' ─' | cut -c1-200 | head -40 | sed ':a;N;$!ba;s/\n/%0A/g')"
 
   publish:
     needs: scan
