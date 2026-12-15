@@ -4,7 +4,7 @@ metadata:
   name: fastapi
   namespace: lab8
 spec:
-  replicas: 2
+  replicas: 3
   revisionHistoryLimit: 5
   progressDeadlineSeconds: 120
   selector:
