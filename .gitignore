@@ -3,3 +3,7 @@ __pycache__/
 *.pyc
 *.pem
 .env
+.coverage
+coverage.xml
+.pytest_cache/
+.ruff_cache/

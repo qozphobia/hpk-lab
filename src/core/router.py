@@ -1,5 +1,6 @@
-from fastapi import APIRouter
 import datetime
+
+from fastapi import APIRouter
 
 router = APIRouter(prefix="/common", tags=["common"])
 

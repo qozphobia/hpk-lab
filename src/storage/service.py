@@ -1,4 +1,5 @@
 from azure.core.exceptions import ResourceNotFoundError
+
 from .config import azure_config
 
 
@@ -15,7 +16,12 @@ class StorageService:
 
     def download_file(self, filename):
         try:
-            return self.get_blob(filename).download_blob().readall().decode("utf-8", errors="ignore")
+            return (
+                self.get_blob(filename)
+                .download_blob()
+                .readall()
+                .decode("utf-8", errors="ignore")
+            )
         except ResourceNotFoundError:
             raise FileNotFoundError(f"File '{filename}' not found")
 
