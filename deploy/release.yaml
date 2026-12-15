@@ -1,0 +1,27 @@
+app: hpk-fastapi
+environment: production
+
+image:
+  registry: ghcr.io
+  repository: qozphobia/hpk-lab
+  tag: sha-93dbd4dcc01c6305564a2a0c9efcb8c2d733af89
+
+container:
+  port: 8000
+
+health:
+  path: /common/healthcheck
+
+strategy:
+  type: canary
+  stages: [0, 10, 50, 100]
+
+platforms:
+  azure_container_apps:
+    region: swedencentral
+    resources:
+      cpu: 0.5
+      memory: 1Gi
+    scaling:
+      min_replicas: 0
+      max_replicas: 2
