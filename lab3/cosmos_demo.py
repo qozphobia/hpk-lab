@@ -7,7 +7,9 @@ from dotenv import load_dotenv
 load_dotenv()
 
 student_id = os.getenv("STUDENT_ID", "student-001")
-client = CosmosClient(os.environ["COSMOS_ENDPOINT"], credential=os.environ["COSMOS_KEY"])
+client = CosmosClient(
+    os.environ["COSMOS_ENDPOINT"], credential=os.environ["COSMOS_KEY"]
+)
 database = client.get_database_client(os.getenv("COSMOS_DATABASE", "course-db"))
 container = database.get_container_client(os.getenv("COSMOS_CONTAINER", "products"))
 
@@ -39,5 +41,7 @@ parameters = [
     {"name": "@minPrice", "value": 20},
 ]
 
-for row in container.query_items(query=query, parameters=parameters, partition_key=student_id):
+for row in container.query_items(
+    query=query, parameters=parameters, partition_key=student_id
+):
     print("QUERY:", row)
