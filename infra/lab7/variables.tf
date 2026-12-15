@@ -22,3 +22,8 @@ variable "host_port" {
     error_message = "Use an integer port between 1024 and 65535."
   }
 }
+
+variable "second_host_port" {
+  type    = number
+  default = 8089
+}
